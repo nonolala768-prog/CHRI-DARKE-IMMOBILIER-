@@ -1,0 +1,513 @@
+# CHRI-DARKE-IMMOBILIER-
+Site web officiel pour CHRI DARKE
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRI.DARKRE IMMOBILIER | Excellence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* نظام الألوان الفاخر المستوحى من الطبيعة */
+        :root {
+            --primary-color: #ffffff;
+            --secondary-color: #8B5E3C; /* بني خشبي فاخر */
+            --green-color: #2D5A27;     /* أخضر غابوي طبيعي */
+            --bg-light: #F8F7F2;        /* كريمي فاتح ومريح */
+            --text-color: #332C28;      /* بني داكن للنصوص */
+            --text-muted: #665F5B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* شريط التنقل العلوي */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--primary-color);
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,.05);
+            border-bottom: 3px solid var(--green-color);
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: .3s;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: var(--green-color);
+        }
+
+        .btn-contact-top {
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-contact-top:hover {
+            background: var(--green-color);
+        }
+
+        /* واجهة البداية - Hero Section */
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(rgba(45, 90, 39, 0.45), rgba(139, 94, 60, 0.55)), 
+                        url('http://googleusercontent.com/image_collection/image_retrieval/6661661435525364599') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .hero-logo {
+            width: 280px;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 800px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-main, .btn-whatsapp {
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-main {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-main:hover {
+            background: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--green-color);
+        }
+
+        /* التنسيق العام للأقسام العمودية */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h3 {
+            font-size: 36px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--green-color);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* شبكة العقارات */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            width: 100%;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,.05);
+            transition: .4s;
+            border: 1px solid #eee;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,.1);
+            border-color: var(--secondary-color);
+        }
+
+        .property-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--green-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .property-content {
+            padding: 25px;
+        }
+
+        .property-price {
+            font-size: 24px;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .property-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            font-size: 15px;
+        }
+
+        /* شبكة الخدمات والمميزات */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 12px;
+            border-bottom: 5px solid var(--secondary-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            border-bottom-color: var(--green-color);
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 45px;
+            color: var(--green-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* قسم التواصل المتكامل */
+        .contact-section {
+            background: var(--text-color);
+            color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-info-block {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .contact-info-block i {
+            font-size: 30px;
+            color: var(--primary-color);
+        }
+
+        .contact-info-block h4 {
+            color: #D4B08C;
+            margin-bottom: 5px;
+        }
+
+        .contact-info-block p {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        footer {
+            background: #251e1b;
+            color: #8c827d;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* التوافق مع الهواتف */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            nav ul { margin-bottom: 10px; }
+            .hero h2 { font-size: 34px; }
+            .hero p { font-size: 18px; }
+            section { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="1000236389.png" class="logo" alt="CHRI.DARKRE">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#properties">العقارات</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+
+        <a href="tel:0690492137" class="btn-contact-top">
+            <i class="fa fa-phone"></i> 0690492137
+        </a>
+    </header>
+
+    <div class="hero" id="home">
+        <img src="1000236389.png" class="hero-logo" alt="CHRI.DARKRE IMMOBILIER">
+        <h2>CHRI.DARKE IMMOBILIER</h2>
+        <p>شريككم العقاري الموثوق بأكادير وأيت ملول. نوفر شققاً عصرية ومحلات تجارية ومشاريع سكنية بمعايير عالية الجودة وبناء متقن.</p>
+        <div class="hero-btns">
+            <a href="#properties" class="btn-main"><i class="fa-solid fa-building"></i> اكتشف العقارات</a>
+            <a href="https://wa.me/212690492137" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+
+    <section id="properties">
+        <div class="section-title">
+            <h3>عقاراتنا المتميزة / Nos Propriétés</h3>
+            <p>شقق عصرية جاهزة للتسليم "Haut Standing"</p>
+        </div>
+        
+        <div class="properties-grid">
+            <div class="property-card">
+                <div class="property-img" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/11491420854435561565');">
+                    <span class="badge">Haut Standing</span>
+                </div>
+                <div class="property-content">
+                    <div class="property-price">600,000 DH</div>
+                    <h4 class="property-title">شقة طراز فاخر - حي الصفاء، أيت ملول</h4>
+                    <p style="color:var(--text-muted); font-size:15px; margin-bottom:15px;">Appartement moderne avec finitions de haute qualité à Hay Safaa, Aït Melloul.</p>
+                    <div class="property-details">
+                        <span><i class="fa fa-bed"></i> 2 غرف</span>
+                        <span><i class="fa fa-couch"></i> صالون عصري</span>
+                        <span><i class="fa fa-bath"></i> 2 حمام</span>
+                        <span><i class="fa fa-ruler"></i> +80 م²</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="property-img" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/5178917411697501961');">
+                    <span class="badge">ثمن تنافسي</span>
+                </div>
+                <div class="property-content">
+                    <div class="property-price">ثمن مناسب جـداً</div>
+                    <h4 class="property-title">شقة عصرية مريحة - حي الإخلاص، أيت ملول</h4>
+                    <p style="color:var(--text-muted); font-size:15px; margin-bottom:15px;">Grand salon, finitions soignées et excellent emplacement à Hay Ikhlass.</p>
+                    <div class="property-details">
+                        <span><i class="fa fa-bed"></i> 2 غرف</span>
+                        <span><i class="fa fa-couch"></i> صالون شاسع</span>
+                        <span><i class="fa fa-bath"></i> 2 حمام</span>
+                        <span><i class="fa fa-ruler"></i> +85 م²</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: #F1F0E8;">
+        <div class="section-title">
+            <h3>خدماتنا واختياراتنا / Services</h3>
+            <p>الجودة والمصداقية في كافة مراحل المعاملة العقارية</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-house-user"></i>
+                <h4>بيع الشقق</h4>
+                <p>شقق سكنية متميزة في مواقع استراتيجية.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-store"></i>
+                <h4>المحلات التجارية</h4>
+                <p>مساحات تجارية واعدة لضمان نجاح مشروعكم.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-trowel-bricks"></i>
+                <h4>بناء المشاريع</h4>
+                <p>إشراف هندسي دقيق وبناء بمعايير حديثة.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-handshake-angle"></i>
+                <h4>المرافقة والاستشارة</h4>
+                <p>نواكبكم خطوة بخطوة إدارياً وقانونياً.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-title">
+            <h3 style="color: white;">تواصل معنا / Contactez-nous</h3>
+            <p style="color: #bbb;">نحن هنا للإجابة على كافة استفساراتكم طيلة أيام الأسبوع</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info-block">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h4>الهاتف المباشر</h4>
+                    <p dir="ltr">0690492137</p>
+                </div>
+            </div>
+            <div class="contact-info-block" style="border-right-color: #25D366;">
+                <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+                <div>
+                    <h4>واتساب متاح دائماً</h4>
+                    <p>تواصل فوري بنقرة واحدة</p>
+                </div>
+            </div>
+            <div class="contact-info-block">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h4>البريد الإلكتروني</h4>
+                    <p>chridarke@gmail.com</p>
+                </div>
+            </div>
+            <div class="contact-info-block" style="border-right-color: var(--green-color);">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>منطقة العمل الرئيسي</h4>
+                    <p>أكادير – أيت ملول، المغرب</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 CHRI.DARKE IMMOBILIER - جميع الحقوق محفوظة | تم التطوير وفق أرقى المعايير العقارية</p>
+    </footer>
+
+</body>
+</html>
